@@ -1,0 +1,46 @@
+# Arquivos temporários e de sistema
+*.tmp
+*.temp
+*.log
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.code-workspace
+
+# Sistema operacional
+.Trashes
+ehthumbs.db
+
+# Arquivos de ambiente e segredos — nunca versionar
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials.json
+secrets.json
+config.local.*
+*.ovpn
+
+# Pacotes e dependências
+node_modules/
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Saídas de laboratório que não devem ir para o repositório
+*.pcap
+*.cap
+output/
+results/

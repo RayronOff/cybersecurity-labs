@@ -1,0 +1,27 @@
+name: Documentação
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  docs:
+    name: Validar Markdown e links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Validar Markdown
+        uses: DavidAnson/markdownlint-cli2-action@v25.1.0
+        with:
+          config: .markdownlint.json
+          globs: "**/*.md"
+
+      - name: Verificar links internos
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: --no-progress --exclude-all-private --exclude 'https://*' './**/*.md'
+          fail: true
